@@ -1,0 +1,79 @@
+{
+  "name": "@sendoracloud/sdk-web-ssr",
+  "version": "0.2.0",
+  "description": "Sendora Cloud server-side Web SDK — HttpOnly-cookie session helpers, Next.js / Remix / SvelteKit middleware + RSC clients. Pairs with @sendoracloud/sdk-web (peer dep) for the browser-side surface.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./middleware": {
+      "types": "./dist/middleware.d.ts",
+      "import": "./dist/middleware.js",
+      "require": "./dist/middleware.cjs"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js",
+      "require": "./dist/server.cjs"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js",
+      "require": "./dist/client.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "sendora",
+    "auth",
+    "ssr",
+    "next.js",
+    "middleware",
+    "httponly-cookie",
+    "session"
+  ],
+  "homepage": "https://sendoracloud.com/sdks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sendoracloud/sdk-web-ssr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sendoracloud/sdk-web-ssr/issues"
+  },
+  "author": "Sendora Cloud <hello@sendoracloud.com>",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts src/middleware.ts src/server.ts src/client.ts --format cjs,esm --dts --clean --minify",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@sendoracloud/sdk-web": "^2.7.0"
+  },
+  "peerDependenciesMeta": {
+    "@sendoracloud/sdk-web": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@sendoracloud/sdk-web": "^2.7.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  }
+}
